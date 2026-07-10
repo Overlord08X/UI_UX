@@ -1,15 +1,7 @@
-const searchInput = document.getElementById('product-search');
-const productCards = Array.from(document.querySelectorAll('[data-product-name]'));
+import './bootstrap';
 
-if (searchInput && productCards.length > 0) {
-	searchInput.addEventListener('input', (event) => {
-		const query = event.target.value.trim().toLowerCase();
+import Alpine from 'alpinejs';
 
-		productCards.forEach((card) => {
-			const productName = card.dataset.productName ?? '';
-			const isVisible = productName.includes(query);
+window.Alpine = Alpine;
 
-			card.hidden = !isVisible;
-		});
-	});
-}
+Alpine.start();

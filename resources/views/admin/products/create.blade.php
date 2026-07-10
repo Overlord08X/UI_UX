@@ -1,11 +1,14 @@
-@extends('admin.layout', ['title' => 'Tambah Produk'])
+@extends('admin.dashboard')
 
-@section('content')
-    <div class="mb-8">
-        <p class="section-kicker">Admin</p>
-        <h1 class="section-title">Tambah Produk</h1>
-        <p class="section-copy">Isi data produk baru untuk tampil di storefront.</p>
+@section('header', 'Tambah Produk Baru')
+
+@section('admin_content')
+<div class="space-y-6 max-w-4xl">
+    <div class="mb-4">
+        <h2 class="text-xl font-bold text-gray-800">Buat Produk Jualan</h2>
+        <p class="text-xs text-gray-500 mt-1">Lengkapi form di bawah untuk merilis produk baru di halaman depan e-commerce.</p>
     </div>
 
-    @include('admin.products.form', ['action' => route('admin.products.store'), 'method' => 'POST'])
+    @include('admin.products.form', ['action' => route('admin.produk.store'), 'method' => 'POST'])
+</div>
 @endsection

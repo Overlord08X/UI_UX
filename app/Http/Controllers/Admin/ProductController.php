@@ -33,7 +33,7 @@ class ProductController extends Controller
         Product::create($data);
 
         return redirect()
-            ->route('admin.products.index')
+            ->route('admin.produk.index')
             ->with('status', 'Produk berhasil ditambahkan.');
     }
 
@@ -52,7 +52,7 @@ class ProductController extends Controller
         $product->update($data);
 
         return redirect()
-            ->route('admin.products.index')
+            ->route('admin.produk.index')
             ->with('status', 'Produk berhasil diperbarui.');
     }
 
@@ -61,7 +61,7 @@ class ProductController extends Controller
         $product->delete();
 
         return redirect()
-            ->route('admin.products.index')
+            ->route('admin.produk.index')
             ->with('status', 'Produk berhasil dihapus.');
     }
 

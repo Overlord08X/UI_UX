@@ -1,11 +1,14 @@
-@extends('admin.layout', ['title' => 'Edit Produk'])
+@extends('admin.dashboard')
 
-@section('content')
-    <div class="mb-8">
-        <p class="section-kicker">Admin</p>
-        <h1 class="section-title">Edit Produk</h1>
-        <p class="section-copy">Perbarui detail produk yang sudah ada.</p>
+@section('header', 'Edit Produk')
+
+@section('admin_content')
+<div class="space-y-6 max-w-4xl">
+    <div class="mb-4">
+        <h2 class="text-xl font-bold text-gray-800">Perbarui Data Produk</h2>
+        <p class="text-xs text-gray-500 mt-1">Ubah data produk di bawah untuk memperbarui katalog storefront.</p>
     </div>
 
-    @include('admin.products.form', ['action' => route('admin.products.update', $product), 'method' => 'PUT', 'product' => $product])
+    @include('admin.products.form', ['action' => route('admin.produk.update', $product->id), 'method' => 'PUT', 'product' => $product])
+</div>
 @endsection
